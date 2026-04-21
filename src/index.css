@@ -1,0 +1,695 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   LoyalX Design Tokens
+   Layer 1: Primitive tokens (raw values)
+   Layer 2: Semantic tokens (intent — mapped to @theme)
+   Layer 3: Component tokens (usage-specific, inside components)
+   ============================================================ */
+
+@theme {
+  /* --- Typography --- */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Type scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.8125rem;    /* 13px */
+  --text-base: 0.875rem;   /* 14px — dashboard default */
+  --text-md: 0.9375rem;    /* 15px */
+  --text-lg: 1rem;         /* 16px */
+  --text-xl: 1.125rem;     /* 18px */
+  --text-2xl: 1.25rem;     /* 20px */
+  --text-3xl: 1.5rem;      /* 24px */
+  --text-4xl: 1.875rem;    /* 30px */
+  --text-5xl: 2.25rem;     /* 36px */
+
+  /* Radii */
+  --radius-xs: 0.25rem;    /* 4px */
+  --radius-sm: 0.375rem;   /* 6px */
+  --radius-md: 0.5rem;     /* 8px */
+  --radius-lg: 0.75rem;    /* 12px */
+  --radius-xl: 1rem;       /* 16px */
+  --radius-2xl: 1.25rem;   /* 20px */
+  --radius-full: 9999px;
+
+  /* Shadows — theme-tintable via --shadow-color-rgb (override per theme) */
+  --shadow-color-rgb: 0 0 0;
+  --shadow-xs: 0 1px 2px 0 rgb(var(--shadow-color-rgb) / 0.04);
+  --shadow-sm: 0 1px 2px 0 rgb(var(--shadow-color-rgb) / 0.06);
+  --shadow-md: 0 2px 6px -1px rgb(var(--shadow-color-rgb) / 0.08);
+  --shadow-lg: 0 6px 16px -4px rgb(var(--shadow-color-rgb) / 0.10);
+
+  /* --- Primitive colors: neutral grays --- */
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-150: #efefef;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+  --color-neutral-950: #0a0a0a;
+
+  /* --- Primitive colors: semantic status --- */
+  --color-success-50: #f0fdf4;
+  --color-success-100: #dcfce7;
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+  --color-success-700: #15803d;
+
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+
+  --color-danger-50: #fef2f2;
+  --color-danger-100: #fee2e2;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+
+  --color-info-50: #eff6ff;
+  --color-info-100: #dbeafe;
+  --color-info-500: #3b82f6;
+  --color-info-600: #2563eb;
+
+  /* --- Soft tint palette — default (mono) theme
+     Desaturated light accents. Every background is ≥ 96% lightness.
+     The .theme-pastel class below overrides these to a richer palette. --- */
+  --color-tint-sky-50: #f2f7fb;
+  --color-tint-sky-100: #e7f0f7;
+  --color-tint-sky-fg: #355873;
+
+  --color-tint-lavender-50: #f5f3f9;
+  --color-tint-lavender-100: #ebe7f3;
+  --color-tint-lavender-fg: #4c4373;
+
+  --color-tint-mint-50: #f1f7f4;
+  --color-tint-mint-100: #e3efe8;
+  --color-tint-mint-fg: #355e48;
+
+  --color-tint-sand-50: #f8f5f0;
+  --color-tint-sand-100: #f0ebe0;
+  --color-tint-sand-fg: #6b5b3f;
+
+  --color-tint-rose-50: #faf3f3;
+  --color-tint-rose-100: #f3e6e6;
+  --color-tint-rose-fg: #7a4a4a;
+
+  --color-tint-peach-50: #faf1ec;
+  --color-tint-peach-100: #f3e2d7;
+  --color-tint-peach-fg: #7a4e3a;
+
+  --color-tint-butter-50: #faf6ea;
+  --color-tint-butter-100: #f3ead0;
+  --color-tint-butter-fg: #6b5a2a;
+
+  /* ============================================================
+     SEMANTIC TOKENS
+     These map intent → primitive. Swap brand by changing --brand-*.
+     Later: set --brand-500 to your brand hue; primary tokens follow.
+     ============================================================ */
+
+  /* Brand (currently monochrome = neutral — replace later) */
+  --color-brand: var(--color-neutral-900);
+  --color-brand-hover: var(--color-neutral-800);
+  --color-brand-active: var(--color-neutral-950);
+  --color-brand-subtle: var(--color-neutral-100);
+  --color-brand-fg: #ffffff;
+
+  /* Surfaces — softened off-white (slight warm tint) for less stark feel */
+  --color-background: #fbfbfa;
+  --color-foreground: var(--color-neutral-950);
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f4f2;
+  --color-surface-subtle: #e8e8e4;
+  --color-surface-tint: var(--color-tint-sky-50);
+
+  /* Primary = brand */
+  --color-primary: var(--color-brand);
+  --color-primary-foreground: var(--color-brand-fg);
+  --color-primary-hover: var(--color-brand-hover);
+
+  /* Secondary — softer surface-based action */
+  --color-secondary: var(--color-neutral-100);
+  --color-secondary-foreground: var(--color-neutral-900);
+  --color-secondary-hover: var(--color-neutral-200);
+
+  /* Muted — subordinate text, dividers */
+  --color-muted: var(--color-neutral-100);
+  --color-muted-foreground: var(--color-neutral-500);
+
+  /* Accent — hover/selection highlights */
+  --color-accent: var(--color-neutral-100);
+  --color-accent-foreground: var(--color-neutral-900);
+
+  /* Destructive */
+  --color-destructive: var(--color-danger-600);
+  --color-destructive-foreground: #ffffff;
+  --color-destructive-subtle: var(--color-danger-50);
+
+  /* Success / Warning / Info */
+  --color-success: var(--color-success-600);
+  --color-success-foreground: #ffffff;
+  --color-success-subtle: var(--color-success-50);
+
+  --color-warning: var(--color-warning-600);
+  --color-warning-foreground: #ffffff;
+  --color-warning-subtle: var(--color-warning-50);
+
+  --color-info: var(--color-info-600);
+  --color-info-foreground: #ffffff;
+  --color-info-subtle: var(--color-info-50);
+
+  /* Border + Input + Ring */
+  --color-border: var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-300);
+  --color-input: var(--color-neutral-200);
+  --color-ring: var(--color-neutral-900);
+
+  /* Card */
+  --color-card: #ffffff;
+  --color-card-foreground: var(--color-neutral-950);
+
+  /* Popover */
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--color-neutral-950);
+
+  /* Sidebar (dashboard-specific) — soft sky tint for aesthetic */
+  --color-sidebar: var(--color-tint-sky-50);
+  --color-sidebar-foreground: var(--color-neutral-700);
+  --color-sidebar-active: #ffffff;
+  --color-sidebar-active-foreground: var(--color-neutral-950);
+  --color-sidebar-border: var(--color-neutral-200);
+
+  /* Status badge backgrounds — softer, more aesthetic */
+  --color-status-draft-bg: var(--color-tint-sand-50);
+  --color-status-draft-fg: var(--color-tint-sand-fg);
+  --color-status-active-bg: var(--color-tint-mint-50);
+  --color-status-active-fg: var(--color-tint-mint-fg);
+  --color-status-paused-bg: var(--color-tint-sand-100);
+  --color-status-paused-fg: var(--color-tint-sand-fg);
+  --color-status-archived-bg: var(--color-neutral-100);
+  --color-status-archived-fg: var(--color-neutral-500);
+  --color-status-failed-bg: var(--color-tint-rose-50);
+  --color-status-failed-fg: var(--color-tint-rose-fg);
+
+  /* Chart tokens — per-theme gradient + stroke + grid */
+  --color-chart-1: var(--color-neutral-900);
+  --color-chart-2: var(--color-neutral-500);
+  --color-chart-fill: var(--color-neutral-900);
+  --color-chart-grid: var(--color-neutral-200);
+
+  /* Default radius for shadcn components */
+  --radius: var(--radius-md);
+}
+
+/* Base layer — global resets */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01';
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Tabular numbers everywhere — critical for data tables */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Focus ring — visible, accessible */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ============================================================
+   THEME: PASTEL
+   Reference-inspired pastel palette. Richer saturated tints,
+   warm off-cream background, more aesthetic feel. Applied by
+   adding .theme-pastel on <html>.
+   ============================================================ */
+:root.theme-pastel {
+  /* Theme-tinted shadow — peach-based */
+  --shadow-color-rgb: 168 82 58;
+
+  /* Warm off-cream background instead of near-white */
+  --color-background: #fbf4ef;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5ece5;
+  --color-surface-subtle: #eee1d6;
+
+  /* Richer tint palette — inspired by the bento reference */
+  --color-tint-sky-50: #d7e5f3;
+  --color-tint-sky-100: #b8cfe8;
+  --color-tint-sky-fg: #2b4a6b;
+
+  --color-tint-lavender-50: #e5def2;
+  --color-tint-lavender-100: #cfc2e5;
+  --color-tint-lavender-fg: #4d3d7c;
+
+  --color-tint-mint-50: #cfe8d7;
+  --color-tint-mint-100: #a8d4b5;
+  --color-tint-mint-fg: #2d5a3d;
+
+  --color-tint-sand-50: #f2e3c5;
+  --color-tint-sand-100: #e6d0a3;
+  --color-tint-sand-fg: #6b5020;
+
+  --color-tint-rose-50: #f8d4dc;
+  --color-tint-rose-100: #efb5c2;
+  --color-tint-rose-fg: #8a3a4a;
+
+  --color-tint-peach-50: #fdd4be;
+  --color-tint-peach-100: #f7b89b;
+  --color-tint-peach-fg: #a8523a;
+
+  --color-tint-butter-50: #fceea0;
+  --color-tint-butter-100: #f5dc7a;
+  --color-tint-butter-fg: #6b5a00;
+
+  /* Sidebar — warm peach tint with white active state */
+  --color-sidebar: var(--color-tint-peach-50);
+  --color-sidebar-foreground: #5c3a28;
+  --color-sidebar-active: #ffffff;
+  --color-sidebar-active-foreground: #2a1810;
+  --color-sidebar-border: #efc8b0;
+
+  /* Status badges — richer pastel */
+  --color-status-draft-bg: var(--color-tint-sand-50);
+  --color-status-draft-fg: var(--color-tint-sand-fg);
+  --color-status-active-bg: var(--color-tint-mint-50);
+  --color-status-active-fg: var(--color-tint-mint-fg);
+  --color-status-paused-bg: var(--color-tint-butter-50);
+  --color-status-paused-fg: var(--color-tint-butter-fg);
+  --color-status-archived-bg: var(--color-tint-lavender-50);
+  --color-status-archived-fg: var(--color-tint-lavender-fg);
+  --color-status-failed-bg: var(--color-tint-rose-50);
+  --color-status-failed-fg: var(--color-tint-rose-fg);
+
+  /* Chart — pastel peach primary with mint secondary */
+  --color-chart-1: #e09b78;
+  --color-chart-2: #7fb58e;
+  --color-chart-fill: #fdd4be;
+  --color-chart-grid: #efd6c4;
+
+  /* Subtle shift to border/muted to match warmer base */
+  --color-border: #e8dccf;
+  --color-muted: #f3e7db;
+  --color-muted-foreground: #6b5a4a;
+
+  /* Secondary button/badge — warm grey to fit cream base */
+  --color-secondary: #f0e4d7;
+  --color-secondary-foreground: #3a2e22;
+  --color-secondary-hover: #e8d9c6;
+
+  /* Softer accent for ghost/outline hovers — not the hero tint */
+  --color-accent: #f3e7db;
+  --color-accent-foreground: #2a1810;
+
+  /* Destructive — warm coral on pastel base */
+  --color-destructive: #c54a4a;
+  --color-destructive-foreground: #ffffff;
+  --color-destructive-subtle: #f7ddd8;
+
+  /* Banner tokens */
+  --color-warning-subtle: #fceeb8;
+  --color-warning-700: #7a5a10;
+  --color-danger-50: #f7ddd8;
+  --color-danger-700: #8a3a3a;
+}
+
+/* ============================================================
+   THEME: CITRON  (olive + charcoal)
+   Inspiration: D0CA5E + 282522
+   ============================================================ */
+:root.theme-citron {
+  --shadow-color-rgb: 40 37 34;
+
+  --color-background: #f7f5e8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f0ecd4;
+  --color-surface-subtle: #e8e3c3;
+
+  --color-foreground: #282522;
+  --color-primary: #282522;
+  --color-primary-foreground: #f7f5e8;
+  --color-primary-hover: #3a3632;
+
+  --color-sidebar: #ece7b8;
+  --color-sidebar-foreground: #3a3530;
+  --color-sidebar-active: #ffffff;
+  --color-sidebar-active-foreground: #282522;
+  --color-sidebar-border: #d0ca5e;
+
+  --color-border: #dcd6a8;
+  --color-muted: #ece7b8;
+  --color-muted-foreground: #6b6538;
+  --color-ring: #282522;
+
+  /* Accent — muted olive for hover states (not the hero chip) */
+  --color-accent: #ece7b8;
+  --color-accent-foreground: #282522;
+
+  /* Secondary button/badge */
+  --color-secondary: #ece7b8;
+  --color-secondary-foreground: #282522;
+  --color-secondary-hover: #dcd6a8;
+
+  /* Destructive — muted brick red on olive/charcoal palette */
+  --color-destructive: #a84a3f;
+  --color-destructive-foreground: #f7f5e8;
+  --color-destructive-subtle: #efd5cf;
+
+  /* Banner tokens — olive-toned warning, warm danger */
+  --color-warning-subtle: #f0e2b8;
+  --color-warning-700: #6b5a1a;
+  --color-danger-50: #efd5cf;
+  --color-danger-700: #7a3a2a;
+
+  /* Status badges — olive/warm palette */
+  --color-status-draft-bg: #e8e3c3;
+  --color-status-draft-fg: #56531f;
+  --color-status-active-bg: #d0ca5e;
+  --color-status-active-fg: #282522;
+  --color-status-paused-bg: #f3ead0;
+  --color-status-paused-fg: #6b5a2a;
+  --color-status-archived-bg: #dcd6a8;
+  --color-status-archived-fg: #56531f;
+  --color-status-failed-bg: #f3e0d8;
+  --color-status-failed-fg: #7a4030;
+
+  /* Chart — olive primary, charcoal secondary */
+  --color-chart-1: #a8a340;
+  --color-chart-2: #282522;
+  --color-chart-fill: #d0ca5e;
+  --color-chart-grid: #dcd6a8;
+}
+
+/* ============================================================
+   THEME: SAND  (tan + cream + charcoal)
+   Inspiration: D0BB9F + F3ECE3 + 2C2C2C
+   ============================================================ */
+:root.theme-sand {
+  --shadow-color-rgb: 76 58 38;
+
+  --color-background: #f3ece3;
+  --color-surface: #ffffff;
+  --color-surface-muted: #ebe2d2;
+  --color-surface-subtle: #e0d3bc;
+
+  --color-foreground: #2c2c2c;
+  --color-primary: #2c2c2c;
+  --color-primary-foreground: #f3ece3;
+  --color-primary-hover: #3d3d3d;
+
+  --color-sidebar: #d0bb9f;
+  --color-sidebar-foreground: #3a2e1f;
+  --color-sidebar-active: #ffffff;
+  --color-sidebar-active-foreground: #2c2c2c;
+  --color-sidebar-border: #b89d7e;
+
+  --color-border: #ddcfb8;
+  --color-muted: #ebe2d2;
+  --color-muted-foreground: #6b5842;
+  --color-ring: #2c2c2c;
+
+  /* Accent — muted tan for hover (not the hero tan chip) */
+  --color-accent: #ebe2d2;
+  --color-accent-foreground: #2c2c2c;
+
+  /* Secondary button/badge */
+  --color-secondary: #e8dcc6;
+  --color-secondary-foreground: #2c2c2c;
+  --color-secondary-hover: #ddd0b8;
+
+  /* Destructive — warm brick */
+  --color-destructive: #b54a3f;
+  --color-destructive-foreground: #f3ece3;
+  --color-destructive-subtle: #efd9d2;
+
+  /* Banner tokens */
+  --color-warning-subtle: #f0e2b8;
+  --color-warning-700: #6b5a1a;
+  --color-danger-50: #efd9d2;
+  --color-danger-700: #7a3a2a;
+
+  /* Status badges — warm palette */
+  --color-status-draft-bg: #e0d3bc;
+  --color-status-draft-fg: #5a4a2e;
+  --color-status-active-bg: #d8e5cf;
+  --color-status-active-fg: #3d5a2e;
+  --color-status-paused-bg: #f0e2b8;
+  --color-status-paused-fg: #6b5a2a;
+  --color-status-archived-bg: #d6c9b3;
+  --color-status-archived-fg: #5a4a2e;
+  --color-status-failed-bg: #efd9d2;
+  --color-status-failed-fg: #7a3a2a;
+
+  /* Chart — warm tan primary, charcoal secondary */
+  --color-chart-1: #b89570;
+  --color-chart-2: #2c2c2c;
+  --color-chart-fill: #d0bb9f;
+  --color-chart-grid: #ddcfb8;
+}
+
+/* ============================================================
+   THEME: NAVY CREAM  (cream + navy)
+   Inspiration: E8E1D0 + 222C49
+   ============================================================ */
+:root.theme-navy-cream {
+  --shadow-color-rgb: 34 44 73;
+
+  --color-background: #f0ebdd;
+  --color-surface: #ffffff;
+  --color-surface-muted: #e8e1d0;
+  --color-surface-subtle: #dcd3bf;
+
+  --color-foreground: #222c49;
+  --color-primary: #222c49;
+  --color-primary-foreground: #e8e1d0;
+  --color-primary-hover: #2e3a5f;
+
+  --color-sidebar: #dcd3bf;
+  --color-sidebar-foreground: #222c49;
+  --color-sidebar-active: #ffffff;
+  --color-sidebar-active-foreground: #222c49;
+  --color-sidebar-border: #c4b89e;
+
+  --color-border: #d6ccb3;
+  --color-muted: #e8e1d0;
+  --color-muted-foreground: #4a5470;
+  --color-ring: #222c49;
+
+  /* Accent — muted cream for hover (not the hero navy) */
+  --color-accent: #e8e1d0;
+  --color-accent-foreground: #222c49;
+
+  /* Secondary button/badge */
+  --color-secondary: #dcd3bf;
+  --color-secondary-foreground: #222c49;
+  --color-secondary-hover: #c4b89e;
+
+  /* Destructive — muted burgundy on cream */
+  --color-destructive: #8a3a3a;
+  --color-destructive-foreground: #e8e1d0;
+  --color-destructive-subtle: #e8d2d0;
+
+  /* Banner tokens */
+  --color-warning-subtle: #ecdcb0;
+  --color-warning-700: #5a4a10;
+  --color-danger-50: #e8d2d0;
+  --color-danger-700: #7a3a3a;
+
+  /* Status badges — navy accents + warm neutrals */
+  --color-status-draft-bg: #dcd3bf;
+  --color-status-draft-fg: #3a4268;
+  --color-status-active-bg: #222c49;
+  --color-status-active-fg: #e8e1d0;
+  --color-status-paused-bg: #f0e2b8;
+  --color-status-paused-fg: #6b5a2a;
+  --color-status-archived-bg: #c4b89e;
+  --color-status-archived-fg: #222c49;
+  --color-status-failed-bg: #e8d2d0;
+  --color-status-failed-fg: #7a3a3a;
+
+  /* Chart — navy primary, gold secondary for editorial contrast */
+  --color-chart-1: #222c49;
+  --color-chart-2: #b89570;
+  --color-chart-fill: #222c49;
+  --color-chart-grid: #d6ccb3;
+}
+
+/* ============================================================
+   THEME: POWDER  (powder blue + deep teal)
+   Inspiration: A7D2E7 + E5E5E5 + 133E4A
+   ============================================================ */
+:root.theme-powder {
+  --shadow-color-rgb: 19 62 74;
+
+  --color-background: #eef3f6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #e1ebf1;
+  --color-surface-subtle: #cfdde8;
+
+  --color-foreground: #133e4a;
+  --color-primary: #133e4a;
+  --color-primary-foreground: #eef3f6;
+  --color-primary-hover: #1d5467;
+
+  --color-sidebar: #c9e2ef;
+  --color-sidebar-foreground: #133e4a;
+  --color-sidebar-active: #ffffff;
+  --color-sidebar-active-foreground: #133e4a;
+  --color-sidebar-border: #a7d2e7;
+
+  --color-border: #c5d6e0;
+  --color-muted: #e1ebf1;
+  --color-muted-foreground: #446272;
+  --color-ring: #133e4a;
+
+  /* Accent — softened powder for hover (not the hero chip) */
+  --color-accent: #dce9f1;
+  --color-accent-foreground: #133e4a;
+
+  /* Secondary button/badge */
+  --color-secondary: #d8e6ef;
+  --color-secondary-foreground: #133e4a;
+  --color-secondary-hover: #c4d7e3;
+
+  /* Destructive — desaturated rust to fit cool palette */
+  --color-destructive: #a05040;
+  --color-destructive-foreground: #eef3f6;
+  --color-destructive-subtle: #e8d5cc;
+
+  /* Banner tokens */
+  --color-warning-subtle: #f0e2b8;
+  --color-warning-700: #6b5a1a;
+  --color-danger-50: #e8d5cc;
+  --color-danger-700: #7a3a2a;
+
+  /* Status badges — cool palette */
+  --color-status-draft-bg: #e1ebf1;
+  --color-status-draft-fg: #446272;
+  --color-status-active-bg: #a7d2e7;
+  --color-status-active-fg: #133e4a;
+  --color-status-paused-bg: #f0e6d0;
+  --color-status-paused-fg: #6b5a2a;
+  --color-status-archived-bg: #cfdde8;
+  --color-status-archived-fg: #446272;
+  --color-status-failed-bg: #f0d9d2;
+  --color-status-failed-fg: #7a3a2a;
+
+  /* Chart — deep teal primary, powder fill */
+  --color-chart-1: #133e4a;
+  --color-chart-2: #4a8ca8;
+  --color-chart-fill: #a7d2e7;
+  --color-chart-grid: #c5d6e0;
+}
+
+/* ============================================================
+   THEME: TEAL  (deep teal + warm cream)
+   Inspiration: 134455 + E9E8E3 + 252829
+   ============================================================ */
+:root.theme-teal {
+  --shadow-color-rgb: 19 68 85;
+
+  --color-background: #e9e8e3;
+  --color-surface: #ffffff;
+  --color-surface-muted: #dedcd4;
+  --color-surface-subtle: #cfccc1;
+
+  --color-foreground: #252829;
+  --color-primary: #134455;
+  --color-primary-foreground: #e9e8e3;
+  --color-primary-hover: #1c5a70;
+
+  --color-sidebar: #d8dbd3;
+  --color-sidebar-foreground: #134455;
+  --color-sidebar-active: #ffffff;
+  --color-sidebar-active-foreground: #134455;
+  --color-sidebar-border: #b6b9b0;
+
+  --color-border: #c7c5bb;
+  --color-muted: #dedcd4;
+  --color-muted-foreground: #5a5f52;
+  --color-ring: #134455;
+
+  /* Accent — warm muted cream for hover (not the hero teal) */
+  --color-accent: #dedcd4;
+  --color-accent-foreground: #134455;
+
+  /* Secondary button/badge */
+  --color-secondary: #d8dbd3;
+  --color-secondary-foreground: #134455;
+  --color-secondary-hover: #c7c5bb;
+
+  /* Destructive — warm brick that fits the palette */
+  --color-destructive: #b54a3f;
+  --color-destructive-foreground: #e9e8e3;
+  --color-destructive-subtle: #e8d2d0;
+
+  /* Banner tokens */
+  --color-warning-subtle: #f0e2b8;
+  --color-warning-700: #6b5a1a;
+  --color-danger-50: #e8d2d0;
+  --color-danger-700: #7a3a2a;
+
+  /* Status badges — warm neutrals + teal accent */
+  --color-status-draft-bg: #d8dbd3;
+  --color-status-draft-fg: #5a5f52;
+  --color-status-active-bg: #134455;
+  --color-status-active-fg: #e9e8e3;
+  --color-status-paused-bg: #f0e2b8;
+  --color-status-paused-fg: #6b5a2a;
+  --color-status-archived-bg: #cfccc1;
+  --color-status-archived-fg: #5a5f52;
+  --color-status-failed-bg: #e8d2d0;
+  --color-status-failed-fg: #7a3a2a;
+
+  /* Chart — rich teal primary, warm cream gradient */
+  --color-chart-1: #134455;
+  --color-chart-2: #b89570;
+  --color-chart-fill: #134455;
+  --color-chart-grid: #c7c5bb;
+}
+
+/* Smooth theme swap */
+html,
+html * {
+  transition: background-color 200ms ease, border-color 200ms ease,
+    color 200ms ease;
+}
