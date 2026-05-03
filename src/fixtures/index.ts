@@ -348,21 +348,397 @@ export const PARTNERSHIPS: Partnership[] = [
 // ─── Marketplace Offers ───────────────────────────────────────
 export type MarketplaceOffer = {
   id: string
+  partnerId: string
   partnerName: string
+  partnerType: string
   offerName: string
   category: string
   pointsCost: number
   commission: string
+  commissionPercent: number
   rating: number
+  fulfillment: 'Voucher' | 'Generated Code' | 'Physical'
+  shortDescription: string
+  description: string
+  redemptionRules: string[]
+  terms: string
+  validityDays: number
+  minSpend?: number
+  maxRedemptionsPerUser?: number
+  locations?: string[]
+  activeTenantsCount: number
+  avgRedemptionRate: number
+  brandColor: string
   imageUrl?: string
 }
 
 export const MARKETPLACE_OFFERS: MarketplaceOffer[] = [
-  { id: 'mo-001', partnerName: 'Chorki', offerName: '1-Month Chorki Premium', category: 'Entertainment', pointsCost: 2500, commission: '15%', rating: 4.8 },
-  { id: 'mo-002', partnerName: 'bKash', offerName: '৳100 bKash Cashback', category: 'Financial', pointsCost: 1000, commission: '5%', rating: 4.9 },
-  { id: 'mo-003', partnerName: 'Daraz', offerName: '10% Off Voucher', category: 'Shopping', pointsCost: 500, commission: '8%', rating: 4.5 },
-  { id: 'mo-004', partnerName: 'Foodpanda', offerName: 'Free Delivery × 3', category: 'Food & Beverage', pointsCost: 750, commission: '12%', rating: 4.7 },
-  { id: 'mo-005', partnerName: 'Pathao', offerName: '50% Off Ride', category: 'Transport', pointsCost: 400, commission: '10%', rating: 4.6 },
+  {
+    id: 'mo-001',
+    partnerId: 'prt-chorki',
+    partnerName: 'Chorki',
+    partnerType: 'Entertainment streaming',
+    offerName: '1-Month Chorki Premium',
+    category: 'Entertainment',
+    pointsCost: 2500,
+    commission: '15%',
+    commissionPercent: 15,
+    rating: 4.8,
+    fulfillment: 'Generated Code',
+    shortDescription: 'Free 1-month Chorki Premium subscription with full catalogue access.',
+    description:
+      'A redeemable code that grants the customer 30 days of Chorki Premium access — including original Bangladeshi web series, films, and live TV. New and returning users both eligible.',
+    redemptionRules: [
+      'Code activates on first use and expires 30 days later',
+      'One redemption per customer per quarter',
+      'Cannot be combined with other Chorki promotions',
+    ],
+    terms:
+      'Customer must have a Chorki account in good standing. Code is non-transferable. Chorki reserves the right to revoke fraudulent redemptions.',
+    validityDays: 60,
+    maxRedemptionsPerUser: 1,
+    activeTenantsCount: 12,
+    avgRedemptionRate: 0.34,
+    brandColor: '#FF3B5C',
+  },
+  {
+    id: 'mo-002',
+    partnerId: 'prt-bkash',
+    partnerName: 'bKash',
+    partnerType: 'Mobile financial services',
+    offerName: '৳100 bKash Cashback',
+    category: 'Financial',
+    pointsCost: 1000,
+    commission: '5%',
+    commissionPercent: 5,
+    rating: 4.9,
+    fulfillment: 'Generated Code',
+    shortDescription: 'Instant ৳100 cashback to the customer\'s bKash wallet.',
+    description:
+      '৳100 is credited directly to the customer\'s bKash wallet within 24 hours of redemption. Most-requested reward type for Bangladesh tenants.',
+    redemptionRules: [
+      'Customer must provide a verified bKash mobile number',
+      'Cashback delivered within 24 hours',
+      'One redemption per customer per month',
+    ],
+    terms:
+      'Subject to bKash KYC verification. bKash retains the right to deny payouts on suspected fraudulent accounts.',
+    validityDays: 30,
+    maxRedemptionsPerUser: 1,
+    activeTenantsCount: 47,
+    avgRedemptionRate: 0.71,
+    brandColor: '#E2136E',
+  },
+  {
+    id: 'mo-003',
+    partnerId: 'prt-daraz',
+    partnerName: 'Daraz',
+    partnerType: 'E-commerce marketplace',
+    offerName: '10% Off Voucher',
+    category: 'Shopping',
+    pointsCost: 500,
+    commission: '8%',
+    commissionPercent: 8,
+    rating: 4.5,
+    fulfillment: 'Voucher',
+    shortDescription: '10% off any order on Daraz, capped at ৳500.',
+    description:
+      'A single-use voucher that gives 10% off any Daraz order, with a maximum discount of ৳500. Works on most categories except gold, mobiles, and fast-moving consumer goods.',
+    redemptionRules: [
+      'Minimum order value ৳1,000',
+      'Maximum discount ৳500',
+      'Excludes gold, mobile phones, and FMCG categories',
+    ],
+    terms:
+      'Voucher valid for 30 days. Single use. Cannot be combined with seller coupons. Daraz Bangladesh terms apply.',
+    validityDays: 30,
+    minSpend: 1000,
+    maxRedemptionsPerUser: 2,
+    activeTenantsCount: 28,
+    avgRedemptionRate: 0.52,
+    brandColor: '#F85606',
+  },
+  {
+    id: 'mo-004',
+    partnerId: 'prt-foodpanda',
+    partnerName: 'Foodpanda',
+    partnerType: 'Food delivery',
+    offerName: 'Free Delivery × 3',
+    category: 'Food & Beverage',
+    pointsCost: 750,
+    commission: '12%',
+    commissionPercent: 12,
+    rating: 4.7,
+    fulfillment: 'Voucher',
+    shortDescription: 'Three free delivery vouchers, valid across all Foodpanda restaurants.',
+    description:
+      'Bundle of 3 single-use free-delivery vouchers. Each voucher covers up to ৳60 in delivery fees on any restaurant order in Dhaka, Chittagong, Sylhet, and Khulna.',
+    redemptionRules: [
+      'Each voucher covers up to ৳60 in delivery fees',
+      'Restaurant order only — not pandamart or pandago',
+      'Vouchers expire 45 days after issuance',
+    ],
+    terms:
+      'Customer must use the same Foodpanda account that received the voucher. Foodpanda Bangladesh terms apply.',
+    validityDays: 45,
+    locations: ['Dhaka', 'Chittagong', 'Sylhet', 'Khulna'],
+    activeTenantsCount: 19,
+    avgRedemptionRate: 0.63,
+    brandColor: '#D70F64',
+  },
+  {
+    id: 'mo-005',
+    partnerId: 'prt-pathao',
+    partnerName: 'Pathao',
+    partnerType: 'Ride-sharing & logistics',
+    offerName: '50% Off Ride',
+    category: 'Transport',
+    pointsCost: 400,
+    commission: '10%',
+    commissionPercent: 10,
+    rating: 4.6,
+    fulfillment: 'Generated Code',
+    shortDescription: '50% off one Pathao ride, capped at ৳150.',
+    description:
+      'Single-use promo code for 50% off a Pathao Bike or Car ride, with a maximum discount of ৳150. Available in Dhaka and Chittagong only.',
+    redemptionRules: [
+      'Maximum discount ৳150',
+      'Valid on Bike and Car rides only',
+      'Cannot be combined with surge pricing discounts',
+    ],
+    terms:
+      'Valid 14 days from issuance. Single use per customer. Pathao terms and conditions apply.',
+    validityDays: 14,
+    locations: ['Dhaka', 'Chittagong'],
+    activeTenantsCount: 22,
+    avgRedemptionRate: 0.58,
+    brandColor: '#00A651',
+  },
+  {
+    id: 'mo-006',
+    partnerId: 'prt-bata',
+    partnerName: 'bata Bangladesh',
+    partnerType: 'Footwear retail',
+    offerName: '20% Bata Discount',
+    category: 'Shopping',
+    pointsCost: 100,
+    commission: '10%',
+    commissionPercent: 10,
+    rating: 4.6,
+    fulfillment: 'Voucher',
+    shortDescription: 'Flat 20% off at any Bata retail outlet in Bangladesh.',
+    description:
+      'Voucher giving 20% off any in-store purchase at Bata Bangladesh outlets. Valid for 30 days from redemption.',
+    redemptionRules: [
+      'In-store redemption only',
+      'One per customer per visit',
+      'Not combinable with other Bata promotions',
+    ],
+    terms:
+      'Show the voucher at checkout. Valid at all Bata retail outlets in Bangladesh. Bata reserves the right to refuse vouchers presented after expiry.',
+    validityDays: 30,
+    locations: ['Bangladesh nationwide'],
+    activeTenantsCount: 8,
+    avgRedemptionRate: 0.41,
+    brandColor: '#D52B1E',
+  },
+]
+
+// ─── Marketplace Requests (tenant → partner) ───────────────────────────
+export type MarketplaceRequestStatus =
+  | 'Pending'
+  | 'Approved'
+  | 'Rejected'
+  | 'Cancelled'
+  | 'Expired'
+
+// Snapshot of tenant info attached to a request so partner has everything
+// needed to validate without leaving the page.
+export type TenantSnapshot = {
+  legalName: string
+  tradeName: string
+  category: string
+  country: string
+  city: string
+  website?: string
+  contactName: string
+  contactEmail: string
+  contactPhone: string
+  yearEstablished: number
+  // KYC
+  kycStatus: 'Verified' | 'Pending' | 'Unverified'
+  kycVerifiedAt?: string
+  kycVerifiedBy?: string
+  kycDocuments: { label: string; verified: boolean }[]
+  businessRegistrationNo?: string
+  tinNumber?: string
+  // Audience
+  totalMembers: number
+  monthlyActiveMembers: number
+  tierBreakdown: { tier: string; members: number }[]
+  avgMonthlyRedemptions: number
+  // Trust signals
+  loyalxTenureMonths: number
+  activeRewardsCount: number
+  activePartnersCount: number
+  successfulRedemptionRate: number // 0-1
+  disputeRate: number // 0-1
+  trustScore: number // 0-100
+  // Compliance flags
+  agreedToPartnerTerms: boolean
+  pdpaCompliant: boolean
+}
+
+export type MarketplaceRequest = {
+  id: string
+  offerId: string
+  tenantId: string
+  tenantName: string
+  proposedLaunchDate?: string
+  proposedVisibility: 'all' | 'tier'
+  proposedTierIds?: string[]
+  expectedMonthlyVolume?: number
+  message?: string
+  tenantSnapshot: TenantSnapshot
+  status: MarketplaceRequestStatus
+  createdAt: string
+  respondedAt?: string
+  partnerNote?: string
+  approvedRewardId?: string
+}
+
+// Default tenant snapshot used when a request is created in this prototype
+export const DEFAULT_TENANT_SNAPSHOT: TenantSnapshot = {
+  legalName: 'Rakib Trading Pvt. Ltd.',
+  tradeName: 'Rakib er Company',
+  category: 'Retail · Fashion & Lifestyle',
+  country: 'Bangladesh',
+  city: 'Dhaka',
+  website: 'https://rakib.com.bd',
+  contactName: 'Rakib Uddin',
+  contactEmail: 'rakib@loyalx.com',
+  contactPhone: '+880 1711 234 567',
+  yearEstablished: 2019,
+  kycStatus: 'Verified',
+  kycVerifiedAt: '2026-04-15T07:00:00Z',
+  kycVerifiedBy: 'LoyalX Compliance Team',
+  kycDocuments: [
+    { label: 'Trade License (DSCC)', verified: true },
+    { label: 'TIN Certificate', verified: true },
+    { label: 'NID — Authorised signatory', verified: true },
+    { label: 'Bank account verification', verified: true },
+  ],
+  businessRegistrationNo: 'DSCC-1198-2019',
+  tinNumber: '7458-2913-4501',
+  totalMembers: 4820,
+  monthlyActiveMembers: 1284,
+  tierBreakdown: [
+    { tier: 'Basic', members: 2940 },
+    { tier: 'Silver', members: 1180 },
+    { tier: 'Gold', members: 580 },
+    { tier: 'Platinum', members: 120 },
+  ],
+  avgMonthlyRedemptions: 312,
+  loyalxTenureMonths: 14,
+  activeRewardsCount: 8,
+  activePartnersCount: 3,
+  successfulRedemptionRate: 0.94,
+  disputeRate: 0.012,
+  trustScore: 87,
+  agreedToPartnerTerms: true,
+  pdpaCompliant: true,
+}
+
+const ALT_TENANT_SNAPSHOT: TenantSnapshot = {
+  ...DEFAULT_TENANT_SNAPSHOT,
+  legalName: 'Nusratech Solutions Ltd.',
+  tradeName: 'Nusratech',
+  category: 'Technology · SaaS',
+  city: 'Chittagong',
+  website: 'https://nusratech.io',
+  contactName: 'Nusrat Jahan',
+  contactEmail: 'nusrat@nusratech.io',
+  contactPhone: '+880 1819 998 422',
+  yearEstablished: 2022,
+  kycStatus: 'Pending',
+  kycVerifiedAt: undefined,
+  kycVerifiedBy: undefined,
+  kycDocuments: [
+    { label: 'Trade License', verified: true },
+    { label: 'TIN Certificate', verified: true },
+    { label: 'NID — Authorised signatory', verified: false },
+    { label: 'Bank account verification', verified: false },
+  ],
+  totalMembers: 5120,
+  monthlyActiveMembers: 980,
+  tierBreakdown: [
+    { tier: 'Basic', members: 4200 },
+    { tier: 'Silver', members: 720 },
+    { tier: 'Gold', members: 200 },
+  ],
+  avgMonthlyRedemptions: 145,
+  loyalxTenureMonths: 4,
+  activeRewardsCount: 3,
+  activePartnersCount: 1,
+  successfulRedemptionRate: 0.88,
+  disputeRate: 0.04,
+  trustScore: 62,
+}
+
+export const MARKETPLACE_REQUESTS: MarketplaceRequest[] = [
+  {
+    id: 'mr-001',
+    offerId: 'mo-001',
+    tenantId: 'c5616dc2-f3b1-44e3-962e-2d02d1d4686f',
+    tenantName: 'Rakib er Company',
+    proposedLaunchDate: '2026-05-10',
+    proposedVisibility: 'all',
+    expectedMonthlyVolume: 80,
+    message: 'Our Gold and Platinum members keep asking for streaming rewards.',
+    tenantSnapshot: DEFAULT_TENANT_SNAPSHOT,
+    status: 'Pending',
+    createdAt: '2026-04-28T11:20:00Z',
+  },
+  {
+    id: 'mr-002',
+    offerId: 'mo-005',
+    tenantId: 'c5616dc2-f3b1-44e3-962e-2d02d1d4686f',
+    tenantName: 'Rakib er Company',
+    proposedVisibility: 'tier',
+    proposedTierIds: ['t-002', 't-003', 't-004'],
+    expectedMonthlyVolume: 50,
+    tenantSnapshot: DEFAULT_TENANT_SNAPSHOT,
+    status: 'Approved',
+    createdAt: '2026-04-15T09:50:00Z',
+    respondedAt: '2026-04-16T14:10:00Z',
+    partnerNote: 'Glad to partner — please launch within 30 days.',
+    approvedRewardId: 'r-pathao-001',
+  },
+  {
+    id: 'mr-003',
+    offerId: 'mo-003',
+    tenantId: 'tenant-nusratech',
+    tenantName: 'Nusratech',
+    proposedVisibility: 'all',
+    expectedMonthlyVolume: 200,
+    message: 'We want to launch this for our annual subscriber drive.',
+    tenantSnapshot: ALT_TENANT_SNAPSHOT,
+    status: 'Pending',
+    createdAt: '2026-04-26T14:30:00Z',
+  },
+  {
+    id: 'mr-004',
+    offerId: 'mo-003',
+    tenantId: 'c5616dc2-f3b1-44e3-962e-2d02d1d4686f',
+    tenantName: 'Rakib er Company',
+    proposedVisibility: 'all',
+    tenantSnapshot: DEFAULT_TENANT_SNAPSHOT,
+    status: 'Rejected',
+    createdAt: '2026-04-08T10:00:00Z',
+    respondedAt: '2026-04-10T09:30:00Z',
+    partnerNote:
+      'We are at capacity for Q2 partnerships. Please re-apply in July when our next cycle opens.',
+  },
 ]
 
 // ═══════════════════════════════════════════════════════════════

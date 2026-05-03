@@ -6,11 +6,16 @@ import {
   REWARDS as SEED_REWARDS,
   PARTNER_OFFERS as SEED_OFFERS,
   PARTNER_INVITATIONS as SEED_INVITATIONS,
+  MARKETPLACE_OFFERS,
+  MARKETPLACE_REQUESTS as SEED_MARKETPLACE_REQUESTS,
+  DEFAULT_TENANT_SNAPSHOT,
   type ProgramRecord,
   type TierRecord,
   type RewardRecord,
   type PartnerOffer,
   type PartnerInvitation,
+  type MarketplaceRequest,
+  type MarketplaceRequestStatus,
 } from '@/fixtures'
 
 // ─── Earning Rule (not in fixtures, typed here) ──────────────────────────
@@ -87,6 +92,7 @@ interface EntityState {
   rules: EarningRule[]
   offers: PartnerOffer[]
   invitations: PartnerInvitation[]
+  marketplaceRequests: MarketplaceRequest[]
 
   // Creates (used by the wizard and later creation flows)
   addProgram: (p: ProgramRecord) => void
@@ -102,6 +108,19 @@ interface EntityState {
   updateRule: (id: string, patch: Partial<EarningRule>) => void
   updateOffer: (id: string, patch: Partial<PartnerOffer>) => void
   updateInvitation: (id: string, patch: Partial<PartnerInvitation>) => void
+
+  // Marketplace request actions
+  createMarketplaceRequest: (input: {
+    offerId: string
+    proposedLaunchDate?: string
+    proposedVisibility: 'all' | 'tier'
+    proposedTierIds?: string[]
+    expectedMonthlyVolume?: number
+    message?: string
+  }) => MarketplaceRequest
+  cancelMarketplaceRequest: (id: string) => void
+  approveMarketplaceRequest: (id: string, partnerNote?: string) => RewardRecord | null
+  rejectMarketplaceRequest: (id: string, partnerNote?: string) => void
 
   // Deletes
   deleteProgram: (id: string) => void
@@ -135,6 +154,7 @@ export const useEntities = create<EntityState>()(
       rules: SEED_RULES,
       offers: SEED_OFFERS,
       invitations: SEED_INVITATIONS,
+      marketplaceRequests: SEED_MARKETPLACE_REQUESTS,
 
       addProgram: (p) => set((s) => ({ programs: [...s.programs, p] })),
       addTier: (t) => set((s) => ({ tiers: [...s.tiers, t] })),
@@ -165,6 +185,90 @@ export const useEntities = create<EntityState>()(
       updateInvitation: (id, patch) =>
         set((s) => ({
           invitations: s.invitations.map((i) => (i.id === id ? { ...i, ...patch } : i)),
+        })),
+
+      createMarketplaceRequest: (input) => {
+        const req: MarketplaceRequest = {
+          id: `mr-${Math.random().toString(36).slice(2, 10)}`,
+          offerId: input.offerId,
+          tenantId: 'c5616dc2-f3b1-44e3-962e-2d02d1d4686f',
+          tenantName: 'Rakib er Company',
+          proposedLaunchDate: input.proposedLaunchDate,
+          proposedVisibility: input.proposedVisibility,
+          proposedTierIds: input.proposedTierIds,
+          expectedMonthlyVolume: input.expectedMonthlyVolume,
+          message: input.message,
+          tenantSnapshot: DEFAULT_TENANT_SNAPSHOT,
+          status: 'Pending' as MarketplaceRequestStatus,
+          createdAt: new Date().toISOString(),
+        }
+        set((s) => ({ marketplaceRequests: [req, ...s.marketplaceRequests] }))
+        return req
+      },
+
+      cancelMarketplaceRequest: (id) =>
+        set((s) => ({
+          marketplaceRequests: s.marketplaceRequests.map((r) =>
+            r.id === id
+              ? { ...r, status: 'Cancelled' as MarketplaceRequestStatus, respondedAt: new Date().toISOString() }
+              : r
+          ),
+        })),
+
+      approveMarketplaceRequest: (id, partnerNote) => {
+        const req = get().marketplaceRequests.find((r) => r.id === id)
+        if (!req) return null
+        const offer = MARKETPLACE_OFFERS.find((o) => o.id === req.offerId)
+        if (!offer) return null
+
+        const reward: RewardRecord = {
+          id: `r-${Math.random().toString(36).slice(2, 10)}`,
+          name: offer.offerName,
+          type: offer.fulfillment,
+          pointsCost: offer.pointsCost,
+          stock: null,
+          status: 'Draft',
+          createdAt: new Date().toISOString(),
+          description: offer.description,
+          category: offer.category,
+          rewardType: 'single',
+          source: 'partner',
+          partnerId: offer.partnerId,
+          pricingType: 'fixed',
+          sku: `RWD-${offer.partnerName.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6)}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`,
+          termsAndConditions: offer.terms,
+          availableTierIds: req.proposedVisibility === 'tier' ? req.proposedTierIds : undefined,
+        }
+
+        set((s) => ({
+          rewards: [...s.rewards, reward],
+          marketplaceRequests: s.marketplaceRequests.map((r) =>
+            r.id === id
+              ? {
+                  ...r,
+                  status: 'Approved' as MarketplaceRequestStatus,
+                  respondedAt: new Date().toISOString(),
+                  partnerNote,
+                  approvedRewardId: reward.id,
+                }
+              : r
+          ),
+        }))
+        return reward
+      },
+
+      rejectMarketplaceRequest: (id, partnerNote) =>
+        set((s) => ({
+          marketplaceRequests: s.marketplaceRequests.map((r) =>
+            r.id === id
+              ? {
+                  ...r,
+                  status: 'Rejected' as MarketplaceRequestStatus,
+                  respondedAt: new Date().toISOString(),
+                  partnerNote,
+                }
+              : r
+          ),
         })),
 
       deleteProgram: (id) =>
@@ -207,6 +311,7 @@ export const useEntities = create<EntityState>()(
           rules: SEED_RULES,
           offers: SEED_OFFERS,
           invitations: SEED_INVITATIONS,
+          marketplaceRequests: SEED_MARKETPLACE_REQUESTS,
         }),
 
       resetToEmpty: () =>
@@ -217,6 +322,7 @@ export const useEntities = create<EntityState>()(
           rules: [],
           offers: [],
           invitations: [],
+          marketplaceRequests: [],
         }),
     }),
     { name: 'loyalx.entities' }

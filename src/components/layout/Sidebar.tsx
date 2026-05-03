@@ -17,6 +17,7 @@ function useNavBadges(role: ReturnType<typeof useAuth.getState>['role']) {
   const rewards = useEntities((s) => s.rewards)
   const offers = useEntities((s) => s.offers)
   const invitations = useEntities((s) => s.invitations)
+  const marketplaceRequests = useEntities((s) => s.marketplaceRequests)
 
   const badges: Record<string, { count: number; tone: 'default' | 'attention' }> = {}
 
@@ -35,10 +36,18 @@ function useNavBadges(role: ReturnType<typeof useAuth.getState>['role']) {
     ).length
     const underReview = offers.filter((o) => o.status === 'Under Review').length
     const pendingInvites = invitations.filter((i) => i.status === 'Pending').length
+    const pendingOfferRequests = marketplaceRequests.filter((r) => r.status === 'Pending').length
     if (offerDrafts + underReview > 0)
       badges['/offers'] = { count: offerDrafts + underReview, tone: 'default' }
-    if (pendingInvites > 0)
-      badges['/invitations'] = { count: pendingInvites, tone: 'attention' }
+    const inboxCount = pendingInvites + pendingOfferRequests
+    if (inboxCount > 0)
+      badges['/invitations'] = { count: inboxCount, tone: 'attention' }
+  }
+
+  if (role === 'tenant') {
+    const pendingMarketRequests = marketplaceRequests.filter((r) => r.status === 'Pending').length
+    if (pendingMarketRequests > 0)
+      badges['/marketplace'] = { count: pendingMarketRequests, tone: 'default' }
   }
 
   return badges
